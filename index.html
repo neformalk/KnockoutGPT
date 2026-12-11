@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KnockoutGPT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="pet-sidebar">
+    <div class="side-brand"><b>KnockoutGPT</b><span id="sideDna">EA68-9FC9</span></div>
+    <div class="creature-card">
+      <div class="creature-grid"></div>
+      <div class="creature-stage">
+        <div class="antenna"><i></i><b>◌</b></div>
+        <div id="creature" class="creature">
+          <span class="horn left"></span><span class="horn right"></span>
+          <span class="creature-face"><i></i><i></i><b></b></span>
+          <span class="creature-belly"></span>
+        </div>
+      </div>
+    </div>
+    <div id="stats" class="stats"></div>
+    <div id="actions" class="side-actions"></div>
+    <form id="quickChat" class="quick-chat"><input id="quickInput" placeholder="Скажи щось зразку…" /><button aria-label="Надіслати">➤</button></form>
+  </aside>
+
+  <main class="main-shell">
+    <nav class="tabs" aria-label="Розділи лабораторії">
+      <button class="tab active" data-tab="brain"><span>◉</span> Мозок</button>
+      <button class="tab" data-tab="character"><span>♙</span> Характер</button>
+      <button class="tab" data-tab="chat"><span>▢</span> Чат</button>
+      <button class="tab" data-tab="code"><span>&lt;/&gt;</span> Код</button>
+      <button class="tab" data-tab="quest"><span>♜</span> Квест</button>
+      <button class="tab" data-tab="docs"><span>▤</span> Довідник</button>
+    </nav>
+
+    <section id="brain" class="view active">
+      <div class="section-title"><span class="kicker">Серверне підключення</span><h1>Мозок: API зразка</h1><p>KnockoutGPT отримує відповіді через backend. Секретні ключі не потрапляють у браузер і зберігатимуться у змінних середовища на Render.</p></div>
+      <div id="apiStatus" class="demo-banner"><span class="banner-icon">⌁</span><div><b>ПЕРЕВІРКА BACKEND…</b><p>Завантажую стан підключення.</p></div><span class="demo-pill">server</span></div>
+      <div class="field-block"><label>Текстова модель</label><select id="llmModel"><option value="deepseek-flash">DeepSeek Flash</option><option value="gemini">Google Gemini</option></select><p class="hint">Провайдер задається на сервері через <code>LLM_PROVIDER</code>. Ключі зберігаються тільки в `.env` / Render Environment.</p></div>
+      <div class="field-block"><label>Голос зразка <small>(ElevenLabs)</small></label><div class="input-row"><select id="voiceSelect"><option value="">Завантажую голоси…</option></select><button id="voiceTest" class="button">♬ Прослухати</button></div><p class="hint">Голос буде озвучувати відповіді через серверний endpoint `/api/speak`.</p></div>
+      <div class="info-box"><span>⌾</span><p><b>Секрети захищені.</b> У фронтенді немає API-ключів. Для локального запуску задай їх у `.env`, а на Render — у Environment Variables.</p></div>
+    </section>
+
+    <section id="character" class="view">
+      <div class="section-title"><span class="kicker">02 · особистість</span><h1>Характер зразка</h1><p>Ім’я, ДНК та правила поведінки. Зміни поля — і побачиш результат одразу на лівій панелі.</p></div>
+      <div class="form-grid"><div class="field-block"><label>Ім’я</label><input id="nameInput" maxlength="24" placeholder="Як звати зразка?" /></div><div class="field-block"><label>ДНК</label><div class="input-row"><input id="dnaInput" maxlength="9" /><button id="randomDna" class="icon-button">⚄</button></div></div></div>
+      <div class="field-block"><label>Характер <small>(системний промпт)</small></label><textarea id="promptInput" rows="8" placeholder="Ти — ... Як говориш? Що любиш і чого боїшся? Чого ніколи не робиш?"></textarea><p class="hint">Підказка: конкретний характер працює краще за загальне «будь веселим».</p></div>
+      <div class="preset-row"><span>Заготовки:</span><button data-preset="curious">Допитливий дослідник</button><button data-preset="grumpy">Добрий буркотун</button><button data-preset="cat">Кіт-науковець</button></div><button id="saveCharacter" class="button primary">ЗБЕРЕГТИ ХАРАКТЕР</button><p id="characterStatus" class="status"></p>
+    </section>
+
+    <section id="chat" class="view">
+      <div class="section-title"><span class="kicker">03 · розмова</span><h1>Чат із зразком</h1><p>У демо відповіді генеруються локально, але враховують ім’я, характер і твої повідомлення.</p></div>
+      <div id="chatLog" class="chat-log"><div class="chat-message pet-message"><b id="chatPetName">KnockoutGPT</b><p>Привіт! Напиши мені щось — я спробую відповісти.</p></div></div>
+      <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="240" placeholder="Напиши зразку…" /><button class="button primary">Надіслати</button></form>
+    </section>
+
+    <section id="code" class="view">
+      <div class="section-title"><span class="kicker">04 · JavaScript</span><h1>Лабораторія вмінь</h1><p>Пиши маленькі шматки коду. Доступні команди: <code>pet.say</code>, <code>pet.emote</code>, <code>pet.change</code>, <code>pet.addAction</code>.</p></div>
+      <div class="code-toolbar"><button id="runCode" class="button primary">▶ ЗАПУСТИТИ</button><button id="resetCode" class="button">↻ Скинути шаблон</button><span class="saved">зберігається локально</span></div>
+      <textarea id="codeInput" class="code-editor" spellcheck="false">pet.addAction("Підбадьорити", () => {
+  pet.change({ mood: 12, energy: -3 });
+  pet.emote("happy");
+  pet.say("О, це спрацювало! Я знову в строю.");
+});</textarea>
+      <div class="console-heading">⌘ КОНСОЛЬ</div><pre id="console" class="console">Готово до запуску…</pre>
+      <div class="cheat-sheet"><b>Шпаргалка</b><code>pet.say("репліка")</code><code>pet.emote("happy")</code><code>pet.change({ mood: 10 })</code><code>pet.addAction("Назва", () =&gt; {})</code></div>
+    </section>
+
+    <section id="quest" class="view">
+      <div class="section-title"><span class="kicker">05 · прогрес</span><h1>Квест зразка</h1><p>Чотири рівні — від першої розмови до власної мінігри. У демо завдання можна відмічати вручну.</p></div>
+      <div class="rank-card"><span class="rank-icon">◉</span><div><small>Твій ранг</small><b id="rankName">Стажер</b></div><div class="xp"><span id="xpBar"></span></div><strong id="xpText">0 / 300 XP</strong></div><div id="questList" class="quest-list"></div>
+    </section>
+
+    <section id="docs" class="view">
+      <div class="section-title"><span class="kicker">06 · довідка</span><h1>Команди двигуна</h1><p>Короткий довідник для роботи у вбудованій лабораторії.</p></div>
+      <div class="docs-grid"><article><code>pet.say(text)</code><h3>Репліка</h3><p>Показати текст у бульбашці зразка.</p></article><article><code>pet.emote(name)</code><h3>Емоція</h3><p>Змінити емоцію: happy, sad, angry, sleepy.</p></article><article><code>pet.change(stats)</code><h3>Показники</h3><p>Змінити food, energy, mood або stability.</p></article><article><code>memory.set(key, value)</code><h3>Пам’ять</h3><p>Зберегти невелике значення між перезавантаженнями.</p></article><article><code>pet.addAction(name, fn)</code><h3>Нова кнопка</h3><p>Додати власну дію під зразком.</p></article><article><code>ui.box(text)</code><h3>Блок інтерфейсу</h3><p>Місце для майбутньої мінігри.</p></article></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
