@@ -13,7 +13,7 @@
 
 - цифрова істота з емоціями та показниками;
 - ім’я, ДНК і системний промпт;
-- серверний чат через DeepSeek або Gemini;
+- серверний чат через Gemini;
 - серверна озвучка через ElevenLabs;
 - локальна JavaScript-лабораторія з `pet`, `memory`, `ui`;
 - власні кнопки й реакції;
@@ -25,7 +25,6 @@
 ## Ключі
 
 - Gemini: https://aistudio.google.com/apikey
-- DeepSeek: https://platform.deepseek.com/ → API Keys
 - ElevenLabs: https://elevenlabs.io/app/developers/api-keys
 # KnockoutGPT
 # KnockoutGPT

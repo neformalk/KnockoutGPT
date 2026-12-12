@@ -40,6 +40,24 @@ function renderSidebar() {
 
 function escapeHtml(value) { return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char])); }
 function addChatMessage(text, type) { const item = document.createElement("div"); item.className = "chat-message " + (type === "user" ? "user-message" : "pet-message"); item.innerHTML = `<b>${type === "user" ? "Ти" : state.name}</b><p>${escapeHtml(text)}</p>`; $("#chatLog").append(item); item.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+function setTyping(active) {
+  const old = $("#typingMessage");
+  if (old) old.remove();
+  if (!active) return;
+  const item = document.createElement("div");
+  item.id = "typingMessage";
+  item.className = "chat-message pet-message typing-message";
+  item.innerHTML = `<b>${escapeHtml(state.name)}</b><p>Думаю<span class="typing-dots">…</span></p>`;
+  $("#chatLog").append(item);
+  item.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function normalizeReply(value) {
+  let text = value;
+  for (let attempt = 0; attempt < 2 && typeof text === "string" && text.trim().startsWith("{"); attempt += 1) {
+    try { const nested = JSON.parse(text); text = nested.reply || nested.text || text; } catch (_) { break; }
+  }
+  return String(text || "").trim();
+}
 async function speakText(text) {
   const voiceId = $("#voiceSelect")?.value;
   if (!voiceId) return;
@@ -54,13 +72,14 @@ async function sendMessage(message) {
   if (!message.trim()) return;
   addChatMessage(message, "user");
   say("Зразок думає…");
+  setTyping(true);
   try {
-    const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, name: state.name, dna: state.dna, character: state.prompt, stats: state.stats, model: $("#llmModel")?.value || "deepseek-flash" }) });
+    const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, name: state.name, dna: state.dna, character: state.prompt, stats: state.stats }) });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Сервер не відповів");
     if (data.emotion) state.emotion = data.emotion;
     if (data.changes) change(data.changes);
-    const text = data.reply || data.text;
+    const text = normalizeReply(data.reply || data.text);
     if (!text) throw new Error("Backend повернув порожню відповідь");
     say(text);
     addChatMessage(text, "pet");
@@ -68,6 +87,8 @@ async function sendMessage(message) {
   } catch (error) {
     say("Не можу підключитися до мозку.");
     addChatMessage("Помилка backend: " + error.message, "pet");
+  } finally {
+    setTyping(false);
   }
 }
 

@@ -31,9 +31,7 @@ def load_env_file():
 
 load_env_file()
 PORT = int(os.environ.get("PORT", "8000"))
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "deepseek").lower()
-DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 ELEVEN_MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_flash_v2_5")
 DEFAULT_VOICE = os.environ.get("ELEVENLABS_VOICE_ID", "")
 
@@ -111,26 +109,6 @@ def system_prompt(character, name, dna, stats):
 Зміни показників мають бути цілими числами від -20 до 20. Не вигадуй інші поля."""
 
 
-def ask_deepseek(message, context):
-    key = os.environ.get("DEEPSEEK_API_KEY")
-    if not key:
-        raise RuntimeError("DEEPSEEK_API_KEY не заданий на сервері")
-    payload = {
-        "model": DEEPSEEK_MODEL,
-        "messages": [
-            {"role": "system", "content": system_prompt(context.get("character"), context.get("name", "Зразок"), context.get("dna", ""), context.get("stats", {}))},
-            {"role": "user", "content": message},
-        ],
-        "response_format": {"type": "json_object"},
-        "thinking": {"type": "disabled"},
-        "max_tokens": 180,
-    }
-    _, _, raw = request_json("https://api.deepseek.com/chat/completions", payload, {"Authorization": f"Bearer {key}"})
-    data = json.loads(raw.decode("utf-8"))
-    content = data["choices"][0]["message"].get("content", "")
-    return clean_result(extract_json(content))
-
-
 def ask_gemini(message, context):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
@@ -138,7 +116,7 @@ def ask_gemini(message, context):
     payload = {
         "systemInstruction": {"parts": [{"text": system_prompt(context.get("character"), context.get("name", "Зразок"), context.get("dna", ""), context.get("stats", {}))}]},
         "contents": [{"role": "user", "parts": [{"text": message}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8, "maxOutputTokens": 300},
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7, "maxOutputTokens": 180},
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={key}"
     _, _, raw = request_json(url, payload)
@@ -147,9 +125,8 @@ def ask_gemini(message, context):
     return clean_result(extract_json(content))
 
 
-def ask_llm(message, context, requested_model=""):
-    provider = "gemini" if requested_model == "gemini" else LLM_PROVIDER
-    return ask_gemini(message, context) if provider == "gemini" else ask_deepseek(message, context)
+def ask_llm(message, context):
+    return ask_gemini(message, context)
 
 
 def speak(text, voice_id=""):
@@ -179,7 +156,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/status":
-            self.send_json({"llm": LLM_PROVIDER, "voice": bool(os.environ.get("ELEVENLABS_API_KEY") and DEFAULT_VOICE), "ready": bool(os.environ.get("DEEPSEEK_API_KEY") or os.environ.get("GEMINI_API_KEY"))})
+            self.send_json({"llm": "gemini", "voice": bool(os.environ.get("ELEVENLABS_API_KEY") and DEFAULT_VOICE), "ready": bool(os.environ.get("GEMINI_API_KEY"))})
             return
         if self.path == "/api/voices":
             try:
@@ -204,7 +181,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.path == "/api/chat":
                 context = {key: payload.get(key) for key in ("name", "dna", "character", "stats")}
-                result = ask_llm(str(payload.get("message", "")), context, payload.get("model", ""))
+                result = ask_llm(str(payload.get("message", "")), context)
                 self.send_json({"reply": result.get("reply", ""), "emotion": result.get("emotion", "neutral"), "changes": result.get("changes", {})})
                 return
             if self.path == "/api/speak":

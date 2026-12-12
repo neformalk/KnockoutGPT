@@ -38,7 +38,7 @@
     <section id="brain" class="view active">
       <div class="section-title"><span class="kicker">Серверне підключення</span><h1>Мозок: API зразка</h1><p>KnockoutGPT отримує відповіді через backend. Секретні ключі не потрапляють у браузер і зберігатимуться у змінних середовища на Render.</p></div>
       <div id="apiStatus" class="demo-banner"><span class="banner-icon">⌁</span><div><b>ПЕРЕВІРКА BACKEND…</b><p>Завантажую стан підключення.</p></div><span class="demo-pill">server</span></div>
-      <div class="field-block"><label>Текстова модель</label><select id="llmModel"><option value="deepseek-flash">DeepSeek Flash</option><option value="gemini">Google Gemini</option></select><p class="hint">Провайдер задається на сервері через <code>LLM_PROVIDER</code>. Ключі зберігаються тільки в `.env` / Render Environment.</p></div>
+      <div class="field-block"><label>Текстова модель</label><select id="llmModel"><option value="gemini">Gemini Flash-Lite</option></select><p class="hint">Модель працює через серверний backend. Ключ зберігається тільки у `.env` / Render Environment.</p></div>
       <div class="field-block"><label>Голос зразка <small>(ElevenLabs)</small></label><div class="input-row"><select id="voiceSelect"><option value="">Завантажую голоси…</option></select><button id="voiceTest" class="button">♬ Прослухати</button></div><p class="hint">Голос буде озвучувати відповіді через серверний endpoint `/api/speak`.</p></div>
       <div class="info-box"><span>⌾</span><p><b>Секрети захищені.</b> У фронтенді немає API-ключів. Для локального запуску задай їх у `.env`, а на Render — у Environment Variables.</p></div>
     </section>
