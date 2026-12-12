@@ -81,7 +81,23 @@ def extract_json(text):
                 return json.loads(match.group(0))
             except json.JSONDecodeError:
                 pass
+        reply_match = re.search(r'"reply"\s*:\s*"((?:\\.|[^"\\])*)"', text, re.DOTALL)
+        if reply_match:
+            try:
+                reply = json.loads('"' + reply_match.group(1) + '"')
+                emotion_match = re.search(r'"emotion"\s*:\s*"([a-zA-Z]+)"', text)
+                return {"reply": reply, "emotion": emotion_match.group(1) if emotion_match else "neutral", "changes": {}}
+            except json.JSONDecodeError:
+                pass
     return {"reply": text, "emotion": "neutral", "changes": {}}
+
+
+def clean_result(result):
+    if isinstance(result, dict) and isinstance(result.get("reply"), str) and result["reply"].lstrip().startswith("{"):
+        nested = extract_json(result["reply"])
+        if nested.get("reply") and nested["reply"] != result["reply"]:
+            return nested
+    return result
 
 
 def system_prompt(character, name, dna, stats):
@@ -107,12 +123,12 @@ def ask_deepseek(message, context):
         ],
         "response_format": {"type": "json_object"},
         "thinking": {"type": "disabled"},
-        "max_tokens": 300,
+        "max_tokens": 180,
     }
     _, _, raw = request_json("https://api.deepseek.com/chat/completions", payload, {"Authorization": f"Bearer {key}"})
     data = json.loads(raw.decode("utf-8"))
     content = data["choices"][0]["message"].get("content", "")
-    return extract_json(content)
+    return clean_result(extract_json(content))
 
 
 def ask_gemini(message, context):
@@ -128,7 +144,7 @@ def ask_gemini(message, context):
     _, _, raw = request_json(url, payload)
     data = json.loads(raw.decode("utf-8"))
     content = data["candidates"][0]["content"]["parts"][0].get("text", "")
-    return extract_json(content)
+    return clean_result(extract_json(content))
 
 
 def ask_llm(message, context, requested_model=""):

@@ -51,7 +51,7 @@
     </section>
 
     <section id="chat" class="view">
-      <div class="section-title"><span class="kicker">03 · розмова</span><h1>Чат із зразком</h1><p>У демо відповіді генеруються локально, але враховують ім’я, характер і твої повідомлення.</p></div>
+      <div class="section-title"><span class="kicker">03 · розмова</span><h1>Чат із зразком</h1><p>Відповіді генерує підключена текстова модель. Характер, ДНК та показники зразка передаються серверу без API-ключа.</p></div>
       <div id="chatLog" class="chat-log"><div class="chat-message pet-message"><b id="chatPetName">KnockoutGPT</b><p>Привіт! Напиши мені щось — я спробую відповісти.</p></div></div>
       <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="240" placeholder="Напиши зразку…" /><button class="button primary">Надіслати</button></form>
     </section>
@@ -69,7 +69,7 @@
     </section>
 
     <section id="quest" class="view">
-      <div class="section-title"><span class="kicker">05 · прогрес</span><h1>Квест зразка</h1><p>Чотири рівні — від першої розмови до власної мінігри. У демо завдання можна відмічати вручну.</p></div>
+      <div class="section-title"><span class="kicker">05 · прогрес</span><h1>Квест зразка</h1><p>Чотири рівні — від першої розмови до власної мінігри. Завдання можна відмічати вручну, а виконання поступово підключимо до подій лабораторії.</p></div>
       <div class="rank-card"><span class="rank-icon">◉</span><div><small>Твій ранг</small><b id="rankName">Стажер</b></div><div class="xp"><span id="xpBar"></span></div><strong id="xpText">0 / 300 XP</strong></div><div id="questList" class="quest-list"></div>
     </section>
 
