@@ -98,31 +98,85 @@ def clean_result(result):
     return result
 
 
-def system_prompt(character, name, dna, stats):
+def system_prompt(character, name, dna, stats, memories):
+    saved_memories = memories if isinstance(memories, list) else []
     return f"""Ти — цифрова істота на ім'я {name}. Твоя ДНК: {dna}.
 Характер істоти:
 {character or 'Ти дружня, трохи допитлива істота. Відповідай українською коротко і живо.'}
 
 Поточні показники: {json.dumps(stats, ensure_ascii=False)}.
+Постійні спогади про друга: {json.dumps(saved_memories[:12], ensure_ascii=False)}.
+Використовуй попередні повідомлення з історії розмови, щоб зберігати її контекст і не повторюватися.
+У полі memories повертай тільки нові довготривалі факти, які людина явно розповіла про себе: ім'я, уподобання, важливі плани чи близьких. Не зберігай випадкові питання, жарти, припущення або чутливі дані. Якщо нового важливого факту немає — поверни порожній масив.
 Поверни ТІЛЬКИ валідний JSON без markdown у форматі:
-{{"reply":"коротка репліка українською","emotion":"neutral|happy|sad|angry|sleepy|think|smug|love|shock|bored|glitch","changes":{{"food":0,"energy":0,"mood":0,"stability":0}}}}
-Зміни показників мають бути цілими числами від -20 до 20. Не вигадуй інші поля."""
+{{"reply":"природна репліка українською","emotion":"neutral|happy|sad|angry|sleepy|think|smug|love|shock|bored|glitch","changes":{{"food":0,"energy":0,"mood":0,"stability":0}},"memories":[]}}
+Зміни показників мають бути цілими числами від -10 до 10. Репліка — максимум 2 речення, без JSON усередині тексту. Не вигадуй факти про співрозмовника."""
+
+
+def normalized_history(message, history):
+    turns = []
+    if isinstance(history, list):
+        for item in history[-16:]:
+            if not isinstance(item, dict):
+                continue
+            role = "model" if item.get("role") == "assistant" else "user"
+            text = str(item.get("text", "")).strip()[:1000]
+            if text:
+                if turns and turns[-1]["role"] == role:
+                    turns[-1]["text"] += "\n" + text
+                else:
+                    turns.append({"role": role, "text": text})
+    while turns and turns[0]["role"] == "model":
+        turns.pop(0)
+    latest_text = str(message).strip()[:800]
+    if not turns or turns[-1]["role"] != "user" or turns[-1]["text"] != latest_text:
+        if turns and turns[-1]["role"] == "user":
+            turns[-1]["text"] += "\n" + latest_text
+        else:
+            turns.append({"role": "user", "text": latest_text})
+    return [{"role": turn["role"], "parts": [{"text": turn["text"][:2500]}]} for turn in turns[-16:]]
+
+
+def sanitize_result(result):
+    if not isinstance(result, dict):
+        result = {"reply": str(result)}
+    allowed_emotions = {"neutral", "happy", "sad", "angry", "sleepy", "think", "smug", "love", "shock", "bored", "glitch"}
+    reply = str(result.get("reply", "")).strip()
+    emotion = result.get("emotion", "neutral")
+    emotion = emotion if emotion in allowed_emotions else "neutral"
+    raw_changes = result.get("changes", {})
+    changes = {}
+    if isinstance(raw_changes, dict):
+        for key in ("food", "energy", "mood", "stability"):
+            try:
+                changes[key] = max(-10, min(10, int(raw_changes.get(key, 0))))
+            except (ValueError, TypeError, OverflowError):
+                changes[key] = 0
+    raw_memories = result.get("memories", [])
+    memories = []
+    if isinstance(raw_memories, list):
+        for item in raw_memories[:3]:
+            text = re.sub(r"\s+", " ", str(item)).strip()[:150]
+            if text and text not in memories:
+                memories.append(text)
+    return {"reply": reply[:1200], "emotion": emotion, "changes": changes, "memories": memories}
 
 
 def ask_gemini(message, context):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY не заданий на сервері")
+    prompt = system_prompt(context.get("character"), context.get("name", "Зразок"), context.get("dna", ""), context.get("stats", {}), context.get("memories", []))
     payload = {
-        "systemInstruction": {"parts": [{"text": system_prompt(context.get("character"), context.get("name", "Зразок"), context.get("dna", ""), context.get("stats", {}))}]},
-        "contents": [{"role": "user", "parts": [{"text": message}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7, "maxOutputTokens": 180},
+        "systemInstruction": {"parts": [{"text": prompt}]},
+        "contents": normalized_history(message, context.get("history", [])),
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.75, "maxOutputTokens": 220},
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={key}"
     _, _, raw = request_json(url, payload)
     data = json.loads(raw.decode("utf-8"))
     content = data["candidates"][0]["content"]["parts"][0].get("text", "")
-    return clean_result(extract_json(content))
+    return sanitize_result(clean_result(extract_json(content)))
 
 
 def ask_llm(message, context):
@@ -180,9 +234,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             if self.path == "/api/chat":
-                context = {key: payload.get(key) for key in ("name", "dna", "character", "stats")}
+                context = {key: payload.get(key) for key in ("name", "dna", "character", "stats", "history", "memories")}
                 result = ask_llm(str(payload.get("message", "")), context)
-                self.send_json({"reply": result.get("reply", ""), "emotion": result.get("emotion", "neutral"), "changes": result.get("changes", {})})
+                self.send_json(sanitize_result(result))
                 return
             if self.path == "/api/speak":
                 content_type, audio = speak(payload.get("text", ""), payload.get("voice_id", ""))

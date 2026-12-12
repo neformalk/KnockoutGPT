@@ -3,81 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KnockoutGPT</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#fff7e8" />
+  <title>KnockoutGPT · лабораторія зразка</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-5 2.2A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 4V4Zm6 0a3 3 0 0 1 5 2.2 3.5 3.5 0 0 1 0 6.8 3 3 0 0 1-5 4V4ZM9 8h6m-6 5h6M12 4v16"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 2.8-6 7-6s6.5 2 7 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14v11H10l-5 3v-14Z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v4m-4 3h8m-7-3h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h13a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Zm0 0v14a2 2 0 0 0 2 2"/><path d="M9 8h7m-7 4h7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 12l-7.2 1.8L12 21l-1.8-7.2L3 12l7.2-2.8L12 2Z"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M12 5c-4.7 0-8 3-8 7s3.3 7 8 7 8-3 8-7-3.3-7-8-7Z"/><path d="M12 5c-1.3 2-2 4.3-2 7s.7 5 2 7m0-14c2 2.3 3 4.7 3 7s-1 4.7-3 7"/></symbol>
+    <symbol id="i-energy" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 8.8c0 5.1-8.5 11-8.5 11s-8.5-5.9-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Z"/><path d="m9.7 13.3 5-5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12-1a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
+    <symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 3c0 9 10 9 10 18M17 3c0 9-10 9-10 18M8 7h8m-8 5h8m-8 5h8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 11.8-3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  </svg>
+
   <aside class="pet-sidebar">
-    <div class="side-brand"><b>KnockoutGPT</b><span id="sideDna">EA68-9FC9</span></div>
-    <div class="creature-card">
-      <div class="creature-grid"></div>
-      <div class="creature-stage">
-        <div class="antenna"><i></i><b>◌</b></div>
-        <div id="creature" class="creature">
-          <span class="horn left"></span><span class="horn right"></span>
-          <span class="creature-face"><i></i><i></i><b></b></span>
-          <span class="creature-belly"></span>
-        </div>
+    <div class="side-brand"><a class="brand-mark" href="#brain" aria-label="На головну"><svg class="icon"><use href="#i-spark"/></svg></a><div class="brand-name"><b>KnockoutGPT</b><small>Лабораторія цифрового життя</small></div><button id="sideDna" class="dna-tag" title="ДНК зразка">EA68-9FC9</button></div>
+    <section class="creature-card" aria-label="Твій цифровий зразок">
+      <div class="card-grain"></div><div class="stage-sun"></div><div class="stage-ground"></div>
+      <div class="antenna"><i></i><b></b></div>
+      <div id="creature" class="creature emotion-neutral" role="img" aria-label="Цифрова істота">
+        <svg viewBox="0 0 240 230" aria-hidden="true">
+          <ellipse cx="120" cy="207" rx="69" ry="10" class="creature-shadow"/>
+          <path d="m71 47 36-19 29 15 34 5 20 47-13 55-26 34-83-3-23-47 7-54Z" class="creature-body"/>
+          <path d="m71 47 36-19 13 36-36 30-24 36-15-19 7-54Z" class="creature-shine"/>
+          <path d="m136 43 34 5 20 47-31-17-18-25Z" class="creature-blue"/>
+          <path d="m75 52 18-34 11 28M161 49l18-35 4 41" class="creature-horns"/>
+          <circle cx="92" cy="17" r="6" class="antenna-dot"/><circle cx="180" cy="13" r="6" class="antenna-dot"/>
+          <rect x="71" y="88" width="102" height="51" rx="22" class="creature-visor"/>
+          <ellipse id="petEyeL" cx="101" cy="111" rx="10" ry="7" class="creature-eye"/><ellipse id="petEyeR" cx="143" cy="111" rx="10" ry="7" class="creature-eye"/>
+          <path id="petMouth" d="M108 151q12 1 24 0" class="creature-mouth"/>
+          <path d="M90 169q30 15 60 0" class="creature-belly"/>
+          <path d="m58 94-12 9m143 6 12 8" class="creature-detail"/>
+        </svg>
+        <span class="pet-aura"></span>
       </div>
-    </div>
+      <div class="stage-caption"><span class="live-dot"></span><span id="petStatus">Твій зразок поруч</span></div>
+      <div id="speechBubble" class="speech-bubble" aria-live="polite">Я прокинувся. Розкажи мені про себе!</div>
+    </section>
+    <div class="stat-heading"><span>СТАН ЗРАЗКА</span><span id="moodLabel" class="mood-label">спокій</span></div>
     <div id="stats" class="stats"></div>
+    <div class="side-actions-title">ПОДБАЙ ПРО НЬОГО</div>
     <div id="actions" class="side-actions"></div>
-    <form id="quickChat" class="quick-chat"><input id="quickInput" placeholder="Скажи щось зразку…" /><button aria-label="Надіслати">➤</button></form>
+    <form id="quickChat" class="quick-chat"><input id="quickInput" maxlength="500" placeholder="Скажи щось зразку…" aria-label="Повідомлення зразку" /><button aria-label="Надіслати повідомлення"><svg class="icon"><use href="#i-send"/></svg></button></form>
+    <div class="sidebar-foot"><span><svg class="icon"><use href="#i-lock"/></svg> Прогрес збережено в браузері</span><button id="sidebarChat" type="button">Відкрити чат <span>↗</span></button></div>
   </aside>
 
   <main class="main-shell">
+    <header class="mobile-brand"><span class="brand-mark"><svg class="icon"><use href="#i-spark"/></svg></span><b>KnockoutGPT</b><button id="mobileChat" class="icon-button" aria-label="Перейти до чату"><svg class="icon"><use href="#i-chat"/></svg></button></header>
     <nav class="tabs" aria-label="Розділи лабораторії">
-      <button class="tab active" data-tab="brain"><span>◉</span> Мозок</button>
-      <button class="tab" data-tab="character"><span>♙</span> Характер</button>
-      <button class="tab" data-tab="chat"><span>▢</span> Чат</button>
-      <button class="tab" data-tab="code"><span>&lt;/&gt;</span> Код</button>
-      <button class="tab" data-tab="quest"><span>♜</span> Квест</button>
-      <button class="tab" data-tab="docs"><span>▤</span> Довідник</button>
+      <button class="tab active" data-tab="brain"><svg class="icon"><use href="#i-brain"/></svg><span>Мозок</span></button>
+      <button class="tab" data-tab="character"><svg class="icon"><use href="#i-user"/></svg><span>Характер</span></button>
+      <button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg><span>Чат</span></button>
+      <button class="tab" data-tab="code"><svg class="icon"><use href="#i-code"/></svg><span>Код</span></button>
+      <button class="tab" data-tab="quest"><svg class="icon"><use href="#i-trophy"/></svg><span>Квест</span></button>
+      <button class="tab" data-tab="docs"><svg class="icon"><use href="#i-book"/></svg><span>Довідник</span></button>
     </nav>
 
     <section id="brain" class="view active">
-      <div class="section-title"><span class="kicker">Серверне підключення</span><h1>Мозок: API зразка</h1><p>KnockoutGPT отримує відповіді через backend. Секретні ключі не потрапляють у браузер і зберігатимуться у змінних середовища на Render.</p></div>
-      <div id="apiStatus" class="demo-banner"><span class="banner-icon">⌁</span><div><b>ПЕРЕВІРКА BACKEND…</b><p>Завантажую стан підключення.</p></div><span class="demo-pill">server</span></div>
-      <div class="field-block"><label>Текстова модель</label><select id="llmModel"><option value="gemini">Gemini Flash-Lite</option></select><p class="hint">Модель працює через серверний backend. Ключ зберігається тільки у `.env` / Render Environment.</p></div>
-      <div class="field-block"><label>Голос зразка <small>(ElevenLabs)</small></label><div class="input-row"><select id="voiceSelect"><option value="">Завантажую голоси…</option></select><button id="voiceTest" class="button">♬ Прослухати</button></div><p class="hint">Голос буде озвучувати відповіді через серверний endpoint `/api/speak`.</p></div>
-      <div class="info-box"><span>⌾</span><p><b>Секрети захищені.</b> У фронтенді немає API-ключів. Для локального запуску задай їх у `.env`, а на Render — у Environment Variables.</p></div>
+      <div class="section-title"><span class="kicker"><span class="kicker-line"></span> СИСТЕМА ЗРАЗКА</span><h1>Його світ починається <span class="title-mark">тут.</span></h1><p>Налаштуй мозок, характер і голос. Усе важливе про ваші розмови зберігається приватно у твоєму браузері.</p></div>
+      <div id="apiStatus" class="connection-card"><span class="connection-icon"><svg class="icon"><use href="#i-brain"/></svg></span><div><b>ПЕРЕВІРЯЄМО ЗВ’ЯЗОК</b><p>Підключаю мозок зразка…</p></div><span class="connection-state">з’єднання</span></div>
+      <div class="settings-grid">
+        <article class="setting-card model-card"><div class="setting-heading"><span class="setting-icon pink"><svg class="icon"><use href="#i-spark"/></svg></span><div><small>ТЕКСТОВА МОДЕЛЬ</small><h2>Мозок</h2></div><span class="card-check"><svg class="icon"><use href="#i-check"/></svg></span></div><p>Gemini формує відповіді, пам’ятає контекст цієї розмови й керує емоціями.</p><div class="model-chip"><span class="live-dot"></span> Gemini Flash-Lite <span class="chip-tail">через захищений сервер</span></div></article>
+        <article class="setting-card voice-card"><div class="setting-heading"><span class="setting-icon cyan"><svg class="icon"><use href="#i-volume"/></svg></span><div><small>ГОЛОС ЗРАЗКА</small><h2>Нехай заговорить</h2></div></div><div class="voice-controls"><select id="voiceSelect" aria-label="Вибрати голос"><option value="">Завантажую голоси…</option></select><button id="voiceTest" class="button icon-label"><svg class="icon"><use href="#i-volume"/></svg> Прослухати</button></div><p id="voiceHint" class="hint">Відповіді можна озвучувати природним голосом.</p></article>
+      </div>
+      <div class="privacy-note"><span class="privacy-icon"><svg class="icon"><use href="#i-lock"/></svg></span><p><b>Твої ключі залишаються на сервері.</b> Вони не потрапляють у браузер чи GitHub. Історія і спогади зберігаються локально на цьому пристрої.</p><button class="text-link" data-goto="chat">До розмови <span>↗</span></button></div>
+      <div class="home-bottom"><div><small>ТВОЯ ІСТОРІЯ</small><b id="homeMemoryCount">Поки без спогадів</b></div><button class="button secondary" data-goto="character"><svg class="icon"><use href="#i-user"/></svg> Налаштувати характер</button></div>
     </section>
 
     <section id="character" class="view">
-      <div class="section-title"><span class="kicker">02 · особистість</span><h1>Характер зразка</h1><p>Ім’я, ДНК та правила поведінки. Зміни поля — і побачиш результат одразу на лівій панелі.</p></div>
-      <div class="form-grid"><div class="field-block"><label>Ім’я</label><input id="nameInput" maxlength="24" placeholder="Як звати зразка?" /></div><div class="field-block"><label>ДНК</label><div class="input-row"><input id="dnaInput" maxlength="9" /><button id="randomDna" class="icon-button">⚄</button></div></div></div>
-      <div class="field-block"><label>Характер <small>(системний промпт)</small></label><textarea id="promptInput" rows="8" placeholder="Ти — ... Як говориш? Що любиш і чого боїшся? Чого ніколи не робиш?"></textarea><p class="hint">Підказка: конкретний характер працює краще за загальне «будь веселим».</p></div>
-      <div class="preset-row"><span>Заготовки:</span><button data-preset="curious">Допитливий дослідник</button><button data-preset="grumpy">Добрий буркотун</button><button data-preset="cat">Кіт-науковець</button></div><button id="saveCharacter" class="button primary">ЗБЕРЕГТИ ХАРАКТЕР</button><p id="characterStatus" class="status"></p>
+      <div class="section-title"><span class="kicker"><span class="kicker-line"></span> ОСОБИСТІСТЬ</span><h1>Хто він для тебе?</h1><p>Дай зразку ім’я і характер. Це стане основою його поведінки в кожній розмові.</p></div>
+      <article class="form-card"><div class="form-grid"><div class="field-block"><label for="nameInput">Ім’я зразка</label><input id="nameInput" maxlength="24" placeholder="Наприклад, Володя" /><small>Як він називатиме себе в розмові</small></div><div class="field-block"><label for="dnaInput">ДНК зразка</label><div class="input-row"><input id="dnaInput" maxlength="9" /><button id="randomDna" class="icon-button" aria-label="Згенерувати нову ДНК"><svg class="icon"><use href="#i-refresh"/></svg></button></div><small>Унікальний код його вигляду</small></div></div><div class="field-block"><div class="label-row"><label for="promptInput">Його характер</label><span class="field-hint">СИСТЕМНИЙ ПРОМПТ</span></div><textarea id="promptInput" rows="7" maxlength="3000" placeholder="Ти — ... Як говориш? Що любиш і чого боїшся? Чого ніколи не робиш?"></textarea><div class="textarea-footer"><span>Додай звички, стиль мови, симпатії та межі</span><span id="promptCount">0 / 3000</span></div></div><div class="preset-block"><div class="preset-title"><svg class="icon"><use href="#i-spark"/></svg> Ідеї для старту</div><div class="preset-row"><button data-preset="curious">Допитливий дослідник</button><button data-preset="grumpy">Добрий буркотун</button><button data-preset="cat">Кіт-науковець</button></div></div><button id="saveCharacter" class="button primary"><svg class="icon"><use href="#i-check"/></svg> Зберегти характер</button><p id="characterStatus" class="status" aria-live="polite"></p></article>
     </section>
 
-    <section id="chat" class="view">
-      <div class="section-title"><span class="kicker">03 · розмова</span><h1>Чат із зразком</h1><p>Відповіді генерує підключена текстова модель. Характер, ДНК та показники зразка передаються серверу без API-ключа.</p></div>
-      <div id="chatLog" class="chat-log"><div class="chat-message pet-message"><b id="chatPetName">KnockoutGPT</b><p>Привіт! Напиши мені щось — я спробую відповісти.</p></div></div>
-      <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="240" placeholder="Напиши зразку…" /><button class="button primary">Надіслати</button></form>
+    <section id="chat" class="view chat-view">
+      <div class="chat-title-row"><div class="section-title"><span class="kicker"><span class="kicker-line"></span> ВАШ ПРОСТІР</span><h1>Розмова з <span id="chatTitleName">зразком</span></h1><p>Він пам’ятає цю розмову та важливе, чим ти поділився.</p></div><button id="clearConversation" class="button subtle-button"><svg class="icon"><use href="#i-refresh"/></svg><span>Нова розмова</span></button></div>
+      <div class="memory-panel"><div class="memory-heading"><span class="memory-icon"><svg class="icon"><use href="#i-heart"/></svg></span><div><b>Що він пам’ятає</b><small id="memoryCount">Поки спогадів немає</small></div><button id="toggleMemory" class="memory-toggle" aria-expanded="true">Згорнути <span>⌃</span></button></div><div id="memoryList" class="memory-list"><p class="memory-empty">Тут з’являться його спогади про тебе: важливі факти, уподобання та ваші маленькі історії.</p></div></div>
+      <div id="chatLog" class="chat-log" aria-live="polite" aria-relevant="additions text"></div>
+      <div id="chatError" class="chat-error" hidden></div>
+      <form id="chatForm" class="chat-form"><div class="chat-input-wrap"><textarea id="chatInput" rows="1" maxlength="800" placeholder="Напиши йому щось…" aria-label="Повідомлення зразку"></textarea><span class="input-key-hint">Enter — надіслати · Shift + Enter — новий рядок</span></div><button id="sendButton" class="send-button" aria-label="Надіслати повідомлення"><svg class="icon"><use href="#i-send"/></svg><span>Надіслати</span></button></form><p class="chat-disclaimer"><svg class="icon"><use href="#i-lock"/></svg> Розмова та спогади зберігаються в цьому браузері</p>
     </section>
 
     <section id="code" class="view">
-      <div class="section-title"><span class="kicker">04 · JavaScript</span><h1>Лабораторія вмінь</h1><p>Пиши маленькі шматки коду. Доступні команди: <code>pet.say</code>, <code>pet.emote</code>, <code>pet.change</code>, <code>pet.addAction</code>.</p></div>
-      <div class="code-toolbar"><button id="runCode" class="button primary">▶ ЗАПУСТИТИ</button><button id="resetCode" class="button">↻ Скинути шаблон</button><span class="saved">зберігається локально</span></div>
-      <textarea id="codeInput" class="code-editor" spellcheck="false">pet.addAction("Підбадьорити", () => {
-  pet.change({ mood: 12, energy: -3 });
-  pet.emote("happy");
-  pet.say("О, це спрацювало! Я знову в строю.");
-});</textarea>
-      <div class="console-heading">⌘ КОНСОЛЬ</div><pre id="console" class="console">Готово до запуску…</pre>
-      <div class="cheat-sheet"><b>Шпаргалка</b><code>pet.say("репліка")</code><code>pet.emote("happy")</code><code>pet.change({ mood: 10 })</code><code>pet.addAction("Назва", () =&gt; {})</code></div>
+      <div class="section-title"><span class="kicker"><span class="kicker-line"></span> ЛАБОРАТОРІЯ ВМІНЬ</span><h1>Навчи його нового</h1><p>Пиши прості JavaScript-вміння. Вони залишаться у твоєму браузері та працюватимуть під зразком.</p></div>
+      <div class="code-toolbar"><div class="code-toolbar-left"><button id="runCode" class="button primary"><svg class="icon"><use href="#i-spark"/></svg> Запустити</button><button id="resetCode" class="button secondary"><svg class="icon"><use href="#i-refresh"/></svg> Шаблон</button></div><span class="saved"><span class="live-dot"></span> зберігається автоматично</span></div>
+      <textarea id="codeInput" class="code-editor" spellcheck="false" aria-label="Редактор JavaScript"></textarea>
+      <div class="console-heading"><span><svg class="icon"><use href="#i-code"/></svg> КОНСОЛЬ</span><button id="clearConsole">Очистити</button></div><pre id="console" class="console">Редактор готовий до роботи…</pre>
+      <div class="cheat-card"><b>Шпаргалка</b><code>pet.say("репліка")</code><code>pet.emote("happy")</code><code>pet.change({ mood: 10 })</code><code>pet.addAction("Назва", () =&gt; {})</code></div>
     </section>
 
     <section id="quest" class="view">
-      <div class="section-title"><span class="kicker">05 · прогрес</span><h1>Квест зразка</h1><p>Чотири рівні — від першої розмови до власної мінігри. Завдання можна відмічати вручну, а виконання поступово підключимо до подій лабораторії.</p></div>
-      <div class="rank-card"><span class="rank-icon">◉</span><div><small>Твій ранг</small><b id="rankName">Стажер</b></div><div class="xp"><span id="xpBar"></span></div><strong id="xpText">0 / 300 XP</strong></div><div id="questList" class="quest-list"></div>
+      <div class="section-title"><span class="kicker"><span class="kicker-line"></span> ВАШ ПРОГРЕС</span><h1>Шлях зразка</h1><p>Маленькі кроки перетворюють цікаву істоту на твого справжнього цифрового друга.</p></div>
+      <div class="rank-card"><span class="rank-icon"><svg class="icon"><use href="#i-trophy"/></svg></span><div class="rank-copy"><small>ТВІЙ РАНГ</small><b id="rankName">Стажер</b></div><div class="xp"><span id="xpBar"></span></div><strong id="xpText">0 / 300 XP</strong></div><div id="questList" class="quest-list"></div>
     </section>
 
     <section id="docs" class="view">
-      <div class="section-title"><span class="kicker">06 · довідка</span><h1>Команди двигуна</h1><p>Короткий довідник для роботи у вбудованій лабораторії.</p></div>
-      <div class="docs-grid"><article><code>pet.say(text)</code><h3>Репліка</h3><p>Показати текст у бульбашці зразка.</p></article><article><code>pet.emote(name)</code><h3>Емоція</h3><p>Змінити емоцію: happy, sad, angry, sleepy.</p></article><article><code>pet.change(stats)</code><h3>Показники</h3><p>Змінити food, energy, mood або stability.</p></article><article><code>memory.set(key, value)</code><h3>Пам’ять</h3><p>Зберегти невелике значення між перезавантаженнями.</p></article><article><code>pet.addAction(name, fn)</code><h3>Нова кнопка</h3><p>Додати власну дію під зразком.</p></article><article><code>ui.box(text)</code><h3>Блок інтерфейсу</h3><p>Місце для майбутньої мінігри.</p></article></div>
+      <div class="section-title"><span class="kicker"><span class="kicker-line"></span> ШПАРГАЛКА</span><h1>Мова зразка</h1><p>Ось команди, якими можна змінити його настрій, показники й поведінку.</p></div>
+      <div class="docs-grid"><article><span class="doc-icon pink"><svg class="icon"><use href="#i-chat"/></svg></span><code>pet.say(text)</code><h3>Сказати</h3><p>Показати репліку у бульбашці зразка.</p></article><article><span class="doc-icon yellow"><svg class="icon"><use href="#i-spark"/></svg></span><code>pet.emote(name)</code><h3>Емоція</h3><p>Змінити настрій: happy, sad, angry, sleepy.</p></article><article><span class="doc-icon cyan"><svg class="icon"><use href="#i-heart"/></svg></span><code>pet.change(stats)</code><h3>Показники</h3><p>Змінити ситість, енергію, настрій і стабільність.</p></article><article><span class="doc-icon lilac"><svg class="icon"><use href="#i-book"/></svg></span><code>memory.set(key, value)</code><h3>Пам’ять</h3><p>Зберегти значення між перезавантаженнями сторінки.</p></article><article><span class="doc-icon lime"><svg class="icon"><use href="#i-plus"/></svg></span><code>pet.addAction(name, fn)</code><h3>Нова дія</h3><p>Додати власну кнопку під зразком.</p></article><article><span class="doc-icon orange"><svg class="icon"><use href="#i-code"/></svg></span><code>ui.box(text)</code><h3>Інтерфейс</h3><p>Створити блок для майбутньої мінігри.</p></article></div>
     </section>
+    <footer class="main-footer"><span>KnockoutGPT</span><span>Створено з цікавістю <svg class="icon"><use href="#i-heart"/></svg></span></footer>
   </main>
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
